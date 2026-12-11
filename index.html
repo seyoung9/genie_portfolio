@@ -48,7 +48,7 @@ nav{
   white-space:nowrap;
 }
 .nav-links li:last-child a{border-right:none;}
-.nav-links a:hover{color:var(--accent);}
+.nav-links a:hover{color:var(--accent-text);}
 .lang-toggle{
   position:fixed;bottom:24px;right:20px;z-index:300;
   display:flex;align-items:center;gap:1px;
@@ -64,14 +64,15 @@ nav{
   color:var(--muted);padding:3px 7px;border-radius:16px;
   transition:all 0.2s;white-space:nowrap;
 }
-.lang-btn.active{background:var(--accent);color:#0C0C0C;}
+.lang-btn.active{background:var(--accent);color:#F5F5F3;}
 
 :root {
   --bg:      #0C0C0C;
   --bg2:     #141414;
   --bg3:     #1C1C1C;
   --fg:      #EFEFED;
-  --accent:  #7EBFB0;
+  --accent:  #9B0B00;
+  --accent-text: #E0483A; /* lighter red for small text on dark bg */
   --muted:   #7A7A7A;
   --border:  #272727;
   --white:   #F5F5F3;
@@ -166,7 +167,7 @@ body{font-family:'Pretendard',sans-serif;background:var(--bg);color:var(--fg);li
   color:rgba(255,255,255,0.85);margin:0 0 1.4cqw;
 }
 .hero-rule{width:5cqw;height:2px;background:var(--accent);opacity:1;margin:0 0 1.6cqw;border-radius:1px;}
-.hero-name .slash{color:var(--accent);}
+.hero-name .slash{color:var(--accent-text);}
 .hero-name .kr{font-family:'Pretendard',sans-serif;font-weight:200;font-size:0.84em;}
 html[lang="en"] .hero-name .kr{font-family:inherit;font-size:1em;} /* Latin name matches "Genie" */
 .hero-name{
@@ -184,51 +185,51 @@ html[lang="en"] .hero-name .kr{font-family:inherit;font-size:1em;} /* Latin name
 
 section{padding:96px 60px;}
 .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:56px;padding-bottom:20px;border-bottom:1px solid var(--border);}
-.sec-num{font-size:0.62rem;letter-spacing:0.22em;color:var(--accent);}
+.sec-num{font-size:0.62rem;letter-spacing:0.22em;color:var(--accent-text);}
 .sec-title{font-size:1.7rem;font-weight:300;letter-spacing:0.04em;color:var(--fg);}
 
 #about{background:var(--bg2);}
 .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:72px;}
 .meta-card{padding:28px 28px 32px;background:var(--bg3);border:1px solid var(--border);transition:border-color 0.25s,transform 0.2s;}
 .meta-card:hover{border-color:var(--accent);transform:translateY(-2px);}
-.meta-label{font-size:0.58rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500;}
+.meta-label{font-size:0.58rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--accent-text);margin-bottom:14px;font-weight:500;}
 .meta-text{font-size:0.83rem;line-height:1.85;color:#888;}
 .meta-text strong{color:var(--fg);font-weight:600;}
 .perf-list{display:grid;gap:0;max-width:700px;}
 .perf-item{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--border);transition:padding-left 0.2s;}
 .perf-item:hover{padding-left:6px;}
 .perf-item:last-child{border-bottom:none;}
-.perf-year{font-size:0.62rem;letter-spacing:0.12em;color:var(--accent);padding-top:3px;font-weight:500;}
+.perf-year{font-size:0.62rem;letter-spacing:0.12em;color:var(--accent-text);padding-top:3px;font-weight:500;}
 .perf-desc{font-size:0.83rem;color:#888;}
 
 #career{background:var(--bg);}
 .yr-wrap{margin-bottom:56px;display:grid;grid-template-columns:96px 1fr;gap:0;}
-.yr-label{font-size:1.8rem;font-weight:200;color:var(--accent);letter-spacing:-0.02em;padding-top:2px;position:sticky;top:100px;height:fit-content;}
+.yr-label{font-size:1.8rem;font-weight:200;color:var(--accent-text);letter-spacing:-0.02em;padding-top:2px;position:sticky;top:100px;height:fit-content;}
 .yr-items{border-left:2px solid var(--border);padding-left:40px;}
 .yr-item{padding:14px 0;border-bottom:1px solid var(--border);transition:padding-left 0.2s,border-color 0.2s;}
 .yr-item:last-child{border-bottom:none;}
 .yr-item:hover{padding-left:8px;border-color:var(--accent);}
-.yr-role{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:3px;font-weight:500;}
+.yr-role{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-text);margin-bottom:3px;font-weight:500;}
 .yr-title{font-size:0.85rem;color:#888;line-height:1.5;}
 .yr-title strong{color:var(--fg);}
 
 #archive{background:var(--bg2);}
 .arc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
-.arc-item{position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer;}
-.arc-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.arc-item{position:relative;overflow:hidden;aspect-ratio:4/5;cursor:pointer;background:var(--bg2);}
+.arc-item img{width:100%;height:100%;object-fit:contain;transition:transform 0.5s ease;}
 .arc-item:hover img{transform:scale(1.05);}
 .arc-btn{display:block;margin:44px auto 0;padding:13px 44px;background:transparent;border:1.5px solid var(--muted);font-family:'Pretendard',sans-serif;font-size:0.68rem;letter-spacing:0.24em;text-transform:uppercase;cursor:pointer;color:var(--fg);transition:all 0.25s;}
-.arc-btn:hover{background:var(--accent);border-color:var(--accent);color:#0C0C0C;font-weight:600;}
+.arc-btn:hover{background:var(--accent);border-color:var(--accent);color:#F5F5F3;font-weight:600;}
 
 #contact{background:var(--bg3);}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
 .contact-label-big{font-size:2.4rem;font-weight:200;line-height:1.3;color:var(--fg);margin-bottom:48px;letter-spacing:-0.01em;}
-.contact-label-big span{color:var(--accent);}
+.contact-label-big span{color:var(--accent-text);}
 .contact-items{display:flex;flex-direction:column;gap:22px;}
 .c-item{display:flex;flex-direction:column;gap:3px;}
-.c-label{font-size:0.58rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--accent);font-weight:500;}
+.c-label{font-size:0.58rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--accent-text);font-weight:500;}
 .c-val{font-size:0.88rem;color:#888;text-decoration:none;transition:color 0.2s;}
-.c-val:hover{color:var(--accent);}
+.c-val:hover{color:var(--accent-text);}
 
 /* Contact image — B&W stage photo */
 .contact-img{position:relative;overflow:hidden;}
@@ -244,10 +245,10 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
 .arc-full-hd{position:sticky;top:0;background:rgba(12,12,12,0.97);backdrop-filter:blur(12px);padding:22px 60px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);z-index:10;}
 .arc-full-hd-title{font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--fg);}
 .arc-close{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--fg);transition:transform 0.2s,color 0.2s;}
-.arc-close:hover{transform:rotate(90deg);color:var(--accent);}
+.arc-close:hover{transform:rotate(90deg);color:var(--accent-text);}
 .arc-full-body{padding:52px 60px;}
 .arc-yr-sec{margin-bottom:72px;}
-.arc-yr-h{font-size:2.8rem;font-weight:200;color:var(--accent);margin-bottom:28px;letter-spacing:-0.02em;}
+.arc-yr-h{font-size:2.8rem;font-weight:200;color:var(--accent-text);margin-bottom:28px;letter-spacing:-0.02em;}
 .arc-full-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
 .arc-fi{position:relative;overflow:hidden;aspect-ratio:3/4;}
 .arc-fi img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
@@ -451,12 +452,12 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
 <section id="archive">
   <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title"><span data-ko="아카이브" data-en="Archive">아카이브</span></h2></div>
   <div class="arc-grid">
-      <div class="arc-item fi"><img src="assets/img/img_55.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2026 LOOP 기획공연 〈소년의 외침은 파도로 번져〉 기획•총괄" data-en="2026 LOOP Production · A Boy's Cry Spreads into Waves · Creative Director">2026 LOOP 기획공연 〈소년의 외침은 파도로 번져〉 기획•총괄</span></div></div>
-      <div class="arc-item fi"><img src="assets/img/img_54.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2026 〈META M-BEYOND HUMAN〉 여니스트 컴퍼니 기획•총괄" data-en="2026 META M-BEYOND HUMAN · Yonist Company · Creative Director">2026 〈META M-BEYOND HUMAN〉 여니스트 컴퍼니 기획•총괄</span></div></div>
+    <div class="arc-item fi"><img src="assets/img/img_55.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2026 LOOP 기획공연 〈소년의 외침은 파도로 번져〉 기획•총괄" data-en="2026 LOOP Production · A Boy's Cry Spreads into Waves · Creative Director">2026 LOOP 기획공연 〈소년의 외침은 파도로 번져〉 기획•총괄</span></div></div>
+    <div class="arc-item fi"><img src="assets/img/img_54.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2026 〈META M-BEYOND HUMAN〉 여니스트 컴퍼니 기획•총괄" data-en="2026 META M-BEYOND HUMAN · Yonist Company · Creative Director">2026 〈META M-BEYOND HUMAN〉 여니스트 컴퍼니 기획•총괄</span></div></div>
+    <div class="arc-item fi"><img src="assets/img/img_02.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2025 서울문화재단 청년예술지원사업 정종웅 기획공연 〈Plantoid〉 기획PD" data-en="2025 Seoul Foundation for Arts and Culture Youth Arts Support, Jung Jong-ung · Plantoid · Creative Producer">2025 서울문화재단 청년예술지원사업 정종웅 기획공연 〈Plantoid〉 기획PD</span></div></div>
     <div class="arc-item fi"><img src="assets/img/img_29.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2024 인천문화재단 지원사업 댄스컴퍼니 브레이브맨 〈헤어질결심〉 기획PD" data-en="2024 Incheon Cultural Foundation Support, Dance Company Braveman · Decision to Break Up · Creative Producer">2024 인천문화재단 지원사업 댄스컴퍼니 브레이브맨 〈헤어질결심〉 기획PD</span></div></div>
     <div class="arc-item fi"><img src="assets/img/img_03.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2024 앰비규어스댄스컴퍼니 무용축제 〈페스티벌 99.9〉 기획PD" data-en="2024 Ambiguous Dance Company Dance Festival · Festival 99.9 · Creative Producer">2024 앰비규어스댄스컴퍼니 무용축제 〈페스티벌 99.9〉 기획PD</span></div></div>
-    <div class="arc-item fi"><img src="assets/img/img_02.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2025 서울문화재단 청년예술지원사업 정종웅 기획공연 〈Plantoid〉 기획PD" data-en="2025 Seoul Foundation for Arts and Culture Youth Arts Support, Jung Jong-ung · Plantoid · Creative Producer">2025 서울문화재단 청년예술지원사업 정종웅 기획공연 〈Plantoid〉 기획PD</span></div></div>
-      <div class="arc-item fi"><img src="assets/img/img_30.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2024 인천문화재단 지원사업 댄스컴퍼니 브레이브맨 〈훌리건〉 기획PD" data-en="2024 Incheon Cultural Foundation Support, Dance Company Braveman · Hooligan · Creative Producer">2024 인천문화재단 지원사업 댄스컴퍼니 브레이브맨 〈훌리건〉 기획PD</span></div></div>
+    <div class="arc-item fi"><img src="assets/img/img_30.jpeg" loading="lazy"><div class="arc-caption"><span data-ko="2024 인천문화재단 지원사업 댄스컴퍼니 브레이브맨 〈훌리건〉 기획PD" data-en="2024 Incheon Cultural Foundation Support, Dance Company Braveman · Hooligan · Creative Producer">2024 인천문화재단 지원사업 댄스컴퍼니 브레이브맨 〈훌리건〉 기획PD</span></div></div>
   </div>
   <button class="arc-btn" onclick="openArc()"><span data-ko="전체 아카이브 보기 →" data-en="View All Archive →">전체 아카이브 보기 →</span></button>
 </section>
@@ -469,8 +470,6 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
       <p class="contact-label-big"><span data-ko="함께 만들어요" data-en="Let's create">Let's create</span><br><span>something</span><br><span data-ko="." data-en="together.">together.</span></p>
       <div class="contact-items">
         <div class="c-item"><span class="c-label">Email</span><a class="c-val" href="mailto:shanon1000@gmail.com">shanon1000@gmail.com</a></div>
-        <div class="c-item"><span class="c-label">Phone · KR</span><a class="c-val" href="tel:01041225086">010-4122-5086</a></div>
-        <div class="c-item"><span class="c-label">Phone · AU</span><a class="c-val" href="tel:+61406372512">0406 372 512</a></div>
         <div class="c-item"><span class="c-label">Instagram</span><a class="c-val" href="https://instagram.com/genie_koau" target="_blank" rel="noopener">@genie_koau ↗</a></div>
       </div>
     </div>

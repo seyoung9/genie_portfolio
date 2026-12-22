@@ -222,6 +222,11 @@ section{padding:96px 60px;}
 .arc-btn{display:block;margin:44px auto 0;padding:13px 44px;background:transparent;border:1.5px solid var(--muted);font-family:'Pretendard',sans-serif;font-size:0.68rem;letter-spacing:0.24em;text-transform:uppercase;cursor:pointer;color:var(--fg);transition:all 0.25s;}
 .arc-btn:hover{background:var(--accent);border-color:var(--accent);color:#F5F5F3;font-weight:600;}
 
+#press{background:var(--bg);}
+.press-link{color:var(--fg);text-decoration:none;transition:color 0.2s;}
+.press-link:hover{color:var(--accent-text);}
+html[lang="ko"] .press-en,html[lang="en"] .press-ko{display:none;}
+
 #contact{background:var(--bg3);}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
 .contact-label-big{font-size:2.4rem;font-weight:200;line-height:1.3;color:var(--fg);margin-bottom:48px;letter-spacing:-0.01em;}
@@ -231,7 +236,6 @@ section{padding:96px 60px;}
 .c-label{font-size:0.58rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--accent-text);font-weight:500;}
 .c-val{font-size:0.88rem;color:#888;text-decoration:none;transition:color 0.2s;}
 .c-val:hover{color:var(--accent-text);}
-html[lang="ko"] .press-en,html[lang="en"] .press-ko{display:none;}
 
 /* Contact image — B&W stage photo */
 .contact-img{position:relative;overflow:hidden;}
@@ -264,6 +268,7 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
 
 @media(max-width:480px){
   html[lang="en"] .nav-logo em{display:none;}
+  html[lang="en"] .nav-links li a{padding:0 5px;}
 }
 @media(max-width:767px){
   .lang-toggle{bottom:12px;right:12px;}
@@ -326,7 +331,7 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
 /* ── DESKTOP ≥1024: magazine spread + shared container ── */
 @media(min-width:1024px){
   :root{--container:min(1280px, 100vw - 8vw);}
-  #hero, #about, #career, #archive, #contact{
+  #hero, #about, #career, #archive, #press, #contact{
     padding-left:calc((100% - var(--container)) / 2);
     padding-right:calc((100% - var(--container)) / 2);
   }
@@ -352,6 +357,7 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
       <li><a href="#about"><span data-ko="소개" data-en="About">소개</span></a></li>
       <li><a href="#career"><span data-ko="경력" data-en="Career">경력</span></a></li>
       <li><a href="#archive" id="nav-archive"><span data-ko="아카이브" data-en="Archive">아카이브</span></a></li>
+      <li><a href="#press"><span data-ko="언론" data-en="Press">언론</span></a></li>
       <li><a href="#contact"><span data-ko="컨택" data-en="Contact">컨택</span></a></li>
     </ul>
   </div>
@@ -467,16 +473,22 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
   <button class="arc-btn" onclick="openArc()"><span data-ko="전체 아카이브 보기 →" data-en="View All Archive →">전체 아카이브 보기 →</span></button>
 </section>
 
+<section id="press">
+  <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title"><span data-ko="언론" data-en="Press">언론</span></h2></div>
+  <div class="perf-list">
+    <div class="perf-item fi"><span class="perf-year">2026</span><p class="perf-desc"><span data-ko="THE SEOUL DESK 인터뷰" data-en="THE SEOUL DESK, Interview">THE SEOUL DESK 인터뷰</span><br><a class="press-link press-ko" href="https://theseouldesk.com/articles/ji-se-young-26" target="_blank" rel="noopener">지세영, 흔들리는 몸에서 마음의 질문을 찾다 ↗</a><a class="press-link press-en" href="https://theseouldesk.com/en/articles/ji-se-young-26" target="_blank" rel="noopener">Ji Se-young on the Moving Body and the Questions We Ask ↗</a></p></div>
+  </div>
+</section>
+
 <!-- CONTACT — B&W stage photo -->
 <section id="contact">
-  <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Contact</h2></div>
+  <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Contact</h2></div>
   <div class="contact-grid">
     <div>
       <p class="contact-label-big"><span data-ko="함께 만들어요" data-en="Let's create">Let's create</span><br><span>something</span><br><span data-ko="." data-en="together.">together.</span></p>
       <div class="contact-items">
         <div class="c-item"><span class="c-label">Email</span><a class="c-val" href="mailto:shanon1000@gmail.com">shanon1000@gmail.com</a></div>
         <div class="c-item"><span class="c-label">Instagram</span><a class="c-val" href="https://instagram.com/genie_koau" target="_blank" rel="noopener">@genie_koau ↗</a></div>
-        <div class="c-item"><span class="c-label">Press</span><a class="c-val press-ko" href="https://theseouldesk.com/articles/ji-se-young-26" target="_blank" rel="noopener">THE SEOUL DESK 인터뷰 · 2026.12.21<br>지세영, 흔들리는 몸에서 마음의 질문을 찾다 ↗</a><a class="c-val press-en" href="https://theseouldesk.com/en/articles/ji-se-young-26" target="_blank" rel="noopener">THE SEOUL DESK Interview · 21 Dec 2026<br>Ji Se-young on the Moving Body and the Questions We Ask ↗</a></div>
       </div>
     </div>
     <div class="contact-img fi">

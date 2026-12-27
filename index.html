@@ -223,9 +223,19 @@ section{padding:96px 60px;}
 .arc-btn:hover{background:var(--accent);border-color:var(--accent);color:#F5F5F3;font-weight:600;}
 
 #press{background:var(--bg);}
-.press-link{color:var(--fg);text-decoration:none;transition:color 0.2s;}
+.press-link{color:var(--fg);text-decoration:none;word-break:keep-all;transition:color 0.2s;}
 .press-link:hover{color:var(--accent-text);}
 html[lang="ko"] .press-en,html[lang="en"] .press-ko{display:none;}
+
+#books{background:var(--bg2);}
+.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px;max-width:920px;}
+.book-item{display:flex;flex-direction:column;color:var(--fg);text-decoration:none;}
+.book-cover{display:flex;align-items:flex-end;aspect-ratio:5/8;margin-bottom:16px;}
+.book-cover img{display:block;width:100%;height:auto;box-shadow:0 10px 24px rgba(0,0,0,0.5);transition:transform 0.3s ease;}
+.book-item:hover img{transform:translateY(-4px);}
+.book-title{font-size:0.88rem;line-height:1.45;word-break:keep-all;transition:color 0.2s;}
+.book-item:hover .book-title{color:var(--accent-text);}
+.book-note{margin-top:5px;font-size:0.74rem;line-height:1.5;color:#888;word-break:keep-all;}
 
 #contact{background:var(--bg3);}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
@@ -270,6 +280,10 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
   html[lang="en"] .nav-logo em{display:none;}
   html[lang="en"] .nav-links li a{padding:0 5px;}
 }
+@media(max-width:389px){
+  html[lang="ko"] .nav-links li a{padding:0 7px;}
+  html[lang="en"] .nav-links li a{padding:0 3px;letter-spacing:0.02em;}
+}
 @media(max-width:767px){
   .lang-toggle{bottom:12px;right:12px;}
 }
@@ -282,6 +296,7 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
   .meta-grid,.contact-grid{grid-template-columns:1fr;}
   .yr-wrap{grid-template-columns:72px 1fr;}
   .arc-grid{grid-template-columns:repeat(2,1fr);}
+  .book-grid{grid-template-columns:repeat(2,1fr);gap:32px 20px;}
   .arc-full-grid{grid-template-columns:repeat(2,1fr);}
   .arc-full-body{padding:24px 20px;}
   footer{flex-direction:column;gap:6px;text-align:center;}
@@ -331,7 +346,7 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
 /* ── DESKTOP ≥1024: magazine spread + shared container ── */
 @media(min-width:1024px){
   :root{--container:min(1280px, 100vw - 8vw);}
-  #hero, #about, #career, #archive, #press, #contact{
+  #hero, #about, #career, #archive, #press, #books, #contact{
     padding-left:calc((100% - var(--container)) / 2);
     padding-right:calc((100% - var(--container)) / 2);
   }
@@ -358,6 +373,7 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
       <li><a href="#career"><span data-ko="경력" data-en="Career">경력</span></a></li>
       <li><a href="#archive" id="nav-archive"><span data-ko="아카이브" data-en="Archive">아카이브</span></a></li>
       <li><a href="#press"><span data-ko="언론" data-en="Press">언론</span></a></li>
+      <li><a href="#books"><span data-ko="책" data-en="Books">책</span></a></li>
       <li><a href="#contact"><span data-ko="컨택" data-en="Contact">컨택</span></a></li>
     </ul>
   </div>
@@ -477,12 +493,40 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
   <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title"><span data-ko="언론" data-en="Press">언론</span></h2></div>
   <div class="perf-list">
     <div class="perf-item fi"><span class="perf-year">2026</span><p class="perf-desc"><span data-ko="THE SEOUL DESK 인터뷰" data-en="THE SEOUL DESK, Interview">THE SEOUL DESK 인터뷰</span><br><a class="press-link press-ko" href="https://theseouldesk.com/articles/ji-se-young-26" target="_blank" rel="noopener">지세영, 흔들리는 몸에서 마음의 질문을 찾다 ↗</a><a class="press-link press-en" href="https://theseouldesk.com/en/articles/ji-se-young-26" target="_blank" rel="noopener">Ji Se-young on the Moving Body and the Questions We Ask ↗</a></p></div>
+    <div class="perf-item fi"><span class="perf-year">2026</span><p class="perf-desc"><span data-ko="Psychreg 기고 (영문)" data-en="Psychreg, Contributed Article">Psychreg 기고 (영문)</span><br><a class="press-link" href="https://www.psychreg.org/why-day-off-can-leave-you-more-tired-than-working-day/" target="_blank" rel="noopener">Why a Day Off Can Leave You More Tired Than a Working Day ↗</a></p></div>
+    <div class="perf-item fi"><span class="perf-year">2026</span><p class="perf-desc"><span data-ko="청년정책신문 기고" data-en="청년정책신문 (Korean youth policy newspaper), Contributed Article">청년정책신문 기고</span><br><a class="press-link press-ko" href="https://youthpolicy.co.kr/articles/rest-without-recovery-2026" target="_blank" rel="noopener">“몸은 쉬었는데 마음은 일하고 있었다”…청년이 쉬어도 회복되지 않는 이유 ↗</a><a class="press-link press-en" href="https://youthpolicy.co.kr/articles/rest-without-recovery-2026" target="_blank" rel="noopener">Why Rest Does Not Always Restore Young People (in Korean) ↗</a></p></div>
+  </div>
+</section>
+
+<section id="books">
+  <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title"><span data-ko="책" data-en="Books">책</span></h2></div>
+  <div class="book-grid">
+    <a class="book-item fi" href="https://tumblbug.com/itsokay-book" target="_blank" rel="noopener">
+      <span class="book-cover"><img src="assets/img/book_waver_ko.jpg" alt="" loading="lazy"></span>
+      <span class="book-title" lang="ko">『흔들려도 괜찮아』</span>
+      <span class="book-note" data-ko="텀블벅 펀딩, 2027년 1월 25일까지" data-en="Korean, crowdfunding to 25 Jan 2027">텀블벅 펀딩, 2027년 1월 25일까지</span>
+    </a>
+    <a class="book-item fi" href="book/?utm_source=genie" target="_blank" rel="noopener">
+      <span class="book-cover"><img src="assets/img/book_show_ko.jpg" alt="" loading="lazy"></span>
+      <span class="book-title" lang="ko">『비전공자의 공연 기획』</span>
+      <span class="book-note" data-ko="한국어 전자책" data-en="Korean, ebook">한국어 전자책</span>
+    </a>
+    <a class="book-item fi" href="https://books2read.com/u/w8zwo0" target="_blank" rel="noopener">
+      <span class="book-cover"><img src="assets/img/book_waver_en.jpg" alt="" loading="lazy"></span>
+      <span class="book-title" lang="en">It's Okay to Waver</span>
+      <span class="book-note" data-ko="영문 전자책·종이책" data-en="English, ebook and paperback">영문 전자책·종이책</span>
+    </a>
+    <a class="book-item fi" href="https://books2read.com/u/w8zkVY" target="_blank" rel="noopener">
+      <span class="book-cover"><img src="assets/img/book_show_en.jpg" alt="" loading="lazy"></span>
+      <span class="book-title" lang="en">Producing Your First Show</span>
+      <span class="book-note" data-ko="영문 전자책·종이책" data-en="English, ebook and paperback">영문 전자책·종이책</span>
+    </a>
   </div>
 </section>
 
 <!-- CONTACT — B&W stage photo -->
 <section id="contact">
-  <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Contact</h2></div>
+  <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Contact</h2></div>
   <div class="contact-grid">
     <div>
       <p class="contact-label-big"><span data-ko="함께 만들어요" data-en="Let's create">Let's create</span><br><span>something</span><br><span data-ko="." data-en="together.">together.</span></p>

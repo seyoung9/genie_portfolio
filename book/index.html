@@ -229,9 +229,9 @@ footer{padding:28px 22px;font-size:14px;color:#6E6562;line-height:1.7}
 const SALE_START=Date.parse('2026-12-24T00:00:00+09:00');
 const SALE_END=Date.parse('2027-01-10T23:59:00+09:00');
 const LAST_DAY=Date.parse('2027-01-10T00:00:00+09:00');
-// 어디서 온 구매인지 그로블에서 가르는 이름표: 개인 프로필 링크 페이지에서 오면 genie, 나머지는 bookpage
-const SRC=new URLSearchParams(location.search).get('utm_source');
-const BUY='https://www.groble.im/products/ygVtZ7?utm_source='+(/^(genie|backdesk)(_(ad|story|threads))?$/.test(SRC)?SRC:'bookpage');
+// 어디서 온 구매인지 그로블에서 가르는 이름표: 들어온 utm_source를 그대로 넘기고, 없거나 영문·숫자·_가 아닌 글자가 섞이면 bookpage
+const SRC=new URLSearchParams(location.search).get('utm_source')||'';
+const BUY='https://www.groble.im/products/ygVtZ7?utm_source='+(/^[A-Za-z0-9_]+$/.test(SRC)?SRC:'bookpage');
 const $$=s=>document.querySelectorAll(s),z=n=>String(n).padStart(2,'0');
 $$('[data-buy]').forEach(a=>{a.href=BUY});
 

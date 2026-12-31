@@ -236,6 +236,8 @@ html[lang="ko"] .press-en,html[lang="en"] .press-ko{display:none;}
 .book-title{font-size:0.88rem;line-height:1.45;word-break:keep-all;transition:color 0.2s;}
 .book-item:hover .book-title{color:var(--accent-text);}
 .book-note{margin-top:5px;font-size:0.74rem;line-height:1.5;color:#888;word-break:keep-all;}
+.book-note a{color:var(--fg);text-underline-offset:3px;}
+.book-note a:hover{color:var(--accent-text);}
 
 #contact{background:var(--bg3);}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
@@ -504,11 +506,11 @@ footer{background:#080808;color:#555;padding:22px 60px;display:flex;justify-cont
 <section id="books">
   <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title"><span data-ko="책" data-en="Books">책</span></h2></div>
   <div class="book-grid">
-    <a class="book-item fi" href="https://tumblbug.com/itsokay-book" target="_blank" rel="noopener">
-      <span class="book-cover"><img src="assets/img/book_waver_ko.jpg" alt="" loading="lazy"></span>
+    <div class="book-item fi">
+      <a class="book-cover" href="https://www.yes24.com/product/goods/208176400" target="_blank" rel="noopener" aria-label="흔들려도 괜찮아"><img src="assets/img/book_waver_ko.jpg" alt="" loading="lazy"></a>
       <span class="book-title" lang="ko">『흔들려도 괜찮아』</span>
-      <span class="book-note" data-ko="텀블벅 펀딩, 2027년 1월 25일까지" data-en="Korean, crowdfunding to 25 Jan 2027">텀블벅 펀딩, 2027년 1월 25일까지</span>
-    </a>
+      <span class="book-note"><span data-ko="한국어 전자책" data-en="Korean, ebook">한국어 전자책</span><br><a href="https://www.yes24.com/product/goods/208176400" target="_blank" rel="noopener" data-ko="예스24" data-en="YES24">예스24</a> · <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=411382887" target="_blank" rel="noopener" data-ko="알라딘" data-en="Aladin">알라딘</a></span>
+    </div>
     <a class="book-item fi" href="book/?utm_source=genie" target="_blank" rel="noopener">
       <span class="book-cover"><img src="assets/img/book_show_ko.jpg" alt="" loading="lazy"></span>
       <span class="book-title" lang="ko">『비전공자의 공연 기획』</span>

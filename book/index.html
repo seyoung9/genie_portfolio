@@ -230,8 +230,10 @@ const SALE_START=Date.parse('2026-12-24T00:00:00+09:00');
 const SALE_END=Date.parse('2027-01-10T23:59:00+09:00');
 const LAST_DAY=Date.parse('2027-01-10T00:00:00+09:00');
 // 어디서 온 구매인지 그로블에서 가르는 이름표: 들어온 utm_source를 그대로 넘기고, 없거나 영문·숫자·_가 아닌 글자가 섞이면 bookpage
-const SRC=new URLSearchParams(location.search).get('utm_source')||'';
-const BUY='https://www.groble.im/products/ygVtZ7?utm_source='+(/^[A-Za-z0-9_]+$/.test(SRC)?SRC:'bookpage');
+// 인스타·페이스북이 스스로 붙이는 ig·fb는 utm_medium까지 이어 광고(ig_paid)와 그 밖(ig_social)을 가르고, 이름표 없이 fbclid만 있으면 meta_click
+const Q=new URLSearchParams(location.search),OK=/^[A-Za-z0-9_]+$/,SRC=Q.get('utm_source')||'',MED=Q.get('utm_medium')||'';
+const TAG=OK.test(SRC)?(/^(ig|fb)$/.test(SRC)&&OK.test(MED)?SRC+'_'+MED:SRC):!SRC&&Q.has('fbclid')?'meta_click':'bookpage';
+const BUY='https://www.groble.im/products/ygVtZ7?utm_source='+TAG;
 const $$=s=>document.querySelectorAll(s),z=n=>String(n).padStart(2,'0');
 $$('[data-buy]').forEach(a=>{a.href=BUY});
 
